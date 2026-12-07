@@ -64,13 +64,14 @@ https://www.omaspecworks.org/about/intellectual-property-rights/
   <Object ObjectType="MODefinition">
     <Name>AppMonitoring</Name>
     <Description1><![CDATA[
-This LwM2M Object provides app-scoped runtime monitoring visibility.
-
-Resource identifiers are intentionally grouped with gaps between logical sections to allow future GEISA-defined resources to be added near related identity, metadata, lifecycle, monitoring state, watchdog, resource-use, platform-action, and monitoring resources without renumbering existing resources. Undefined resource identifiers in those gaps are not implemented resources.
-
-Each Object Instance represents the platform view of one installed or running application instance. This Object reports the platform's runtime lifecycle view, current application monitoring state, exit history, resource consumption, restart behavior, watchdog state, and platform actions. Application package lifecycle remains in Object 9, and accounting state remains in Object 3602.
-
-Accounting, quota, throttle, block, disabled, and accounting-window state are represented by linked /3602 AppAccounting instances, not duplicated in /3604.
+Reports runtime lifecycle, monitoring state, exit history,
+resource usage, restarts, watchdog state, and platform actions.
+Each Object Instance represents one installed or running
+application instance. Resource IDs are grouped by function,
+with gaps reserved for future GEISA resources. Resource 4051
+(Software Instance) links to the corresponding Software
+Management /9 instance; Resource 3 links to associated
+/3602 AppAccounting instances.
 ]]></Description1>
     <ObjectID>3604</ObjectID>
     <ObjectURN>urn:oma:lwm2m:ext:3604</ObjectURN>
@@ -108,7 +109,7 @@ Accounting, quota, throttle, block, disabled, and accounting-window state are re
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Package, manifest, or catalog identifier for the installed application, such as a reverse-DNS identifier. This identifies the base application package, not a deployed application instance or software version.
+Identifier for the base application package, such as a manifest, catalog, or reverse-DNS identifier. It is independent of deployment instance and software version.
 ]]></Description>
       </Item>
       <Item ID="1">
@@ -132,7 +133,7 @@ Platform-local identifier for this deployed application instance. This distingui
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-One or more object links to /3602 AppAccounting instance(s) associated with this application or application instance. Multiple /3602 instances may exist for different accounting classes, scopes, or accounting windows such as daily, since-reboot, rolling-window, lifetime, or operator-defined accounting. /3602 owns accounting counters, quota, throttle, block, disabled, and accounting-window state.
+One or more object links to /3602 AppAccounting instance(s) associated with this application or application instance. Multiple /3602 instances may exist for different accounting classes, scopes, or accounting windows such as daily, since-reboot, rolling-window, lifetime, or operator-defined accounting. Object 3602 reports accounting counters, quota, throttle, block, disabled, and accounting-window state.
 ]]></Description>
       </Item>
       <Item ID="10">
@@ -187,7 +188,7 @@ Execution environment used by this application instance.
         <RangeEnumeration>0..255</RangeEnumeration>
         <Units/>
         <Description><![CDATA[
-Platform lifecycle state for this application instance.
+Platform runtime lifecycle state for this application instance.
 
 0 = Unknown
 1 = Installed
@@ -201,7 +202,7 @@ Platform lifecycle state for this application instance.
 9..127 = Reserved for future GEISA-defined lifecycle states
 128..255 = Reserved for vendor-specific or operator-specific lifecycle states
 
-This state is the platform's operational view and does not replace Software Management state.
+Object 9 provides Software Management state.
 ]]></Description>
       </Item>
       <Item ID="21">
@@ -341,7 +342,7 @@ Reason for the most recent application exit.
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Short human-readable diagnostic detail associated with Monitoring Reason Code. Consumers SHALL NOT parse or depend on it for interoperable behavior. This Resource SHALL be present when Monitoring Reason Code is Other and MAY be present for any other reason when useful. It is not a log field and does not replace a defined reason code.
+Short human-readable diagnostic detail associated with Monitoring Reason Code. Consumers SHALL NOT parse or depend on it for interoperable behavior. This Resource SHALL be present when Monitoring Reason Code is Other and MAY be present for any other reason when useful.
 ]]></Description>
       </Item>
       <Item ID="28">
@@ -437,7 +438,7 @@ Number of missed application watchdog or keepalive intervals during the current 
         <RangeEnumeration>0..100</RangeEnumeration>
         <Units>%</Units>
         <Description><![CDATA[
-Current or recent CPU utilization estimate for this application instance, reported as a percentage of the CPU allocation or platform basis defined by the platform. This is a bounded estimate, not a perfect platform-wide truth.
+Current or recent CPU utilization estimate for this application instance, reported as a percentage of the CPU allocation or platform basis defined by the platform.
 ]]></Description>
       </Item>
       <Item ID="41">

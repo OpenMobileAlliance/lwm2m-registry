@@ -64,23 +64,11 @@ https://www.omaspecworks.org/about/intellectual-property-rights/
 <LWM2M xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.openmobilealliance.org/tech/profiles/LWM2M-v1_1.xsd">
   <Object ObjectType="MODefinition">
     <Name>AppAccounting</Name>
-    <Description1><![CDATA[
-This LwM2M Object provides operations-facing application accounting and policy summary state for an application or application accounting scope. It exposes current-period usage counters, quotas and limits, throttle, block, or disabled state, selected enforcement evidence, operator or EMS/ADM action resources, and application or accounting-scope operational monitoring.
-
-Multiple AppAccounting object instances may exist for the same AppID, Accounting Class, and Accounting Scope to expose different accounting windows such as configured collection period, daily, since-reboot, rolling-window, lifetime, or operator-defined accounting.
-
-Resource identifiers are intentionally grouped with gaps/reserved between logical sections to allow future GEISA-defined resources to be added near related identity, scope, accounting-window, counter, state, action, and evidence resources without renumbering existing resources. Undefined resource identifiers in those gaps are not implemented resources.
-
-Usage counters remain relevant even when the effective policy is unlimited; unlimited policy means no active quota exhaustion is expected, not that observed usage is irrelevant.
-
-Detailed behavioral application issues, platform-detected anomalies, configuration-state problems, platform health signals, and policy evaluation details are surfaced through platform messaging, platform monitoring or configuration resources, and durable event, log, or message history where supported.
-
-This object may expose selected summary state derived from those sources for ease of operations monitoring, but it is not the definitive source for all application behavioral detail.
-]]></Description1>
+    <Description1><![CDATA[Reports application usage, quotas, limits, throttling and blocking state, enforcement evidence, administrative actions, and related monitoring information. Multiple Object Instances may represent different accounting windows for the same AppID, Accounting Class, and Accounting Scope. Usage counters remain relevant even when the policy is unlimited.]]></Description1>
     <ObjectID>3602</ObjectID>
-    <ObjectURN>urn:oma:lwm2m:ext:3602:1.1</ObjectURN>
+    <ObjectURN>urn:oma:lwm2m:ext:3602:2.0</ObjectURN>
     <LWM2MVersion>1.1</LWM2MVersion>
-    <ObjectVersion>1.1</ObjectVersion>
+    <ObjectVersion>2.0</ObjectVersion>
     <MultipleInstances>Multiple</MultipleInstances>
     <Mandatory>Optional</Mandatory>
     <Resources>
@@ -210,7 +198,7 @@ Multiple AppAccounting instances may exist for the same AppID, Accounting Class,
         <RangeEnumeration/>
         <Units>B</Units>
         <Description><![CDATA[
-Hard limit maximum number of bytes allowed per collection period for the application or accounting scope represented by this object instance.
+Maximum number of bytes allowed per collection period for the application or accounting scope represented by this object instance.
 
 Above this limit, the platform may initiate throttling or blocking without waiting for a Server command, subject to local policy and implementation support.
 ]]></Description>
@@ -224,8 +212,7 @@ Above this limit, the platform may initiate throttling or blocking without waiti
         <RangeEnumeration/>
         <Units>B</Units>
         <Description><![CDATA[
-Total number of bytes transmitted plus received so far during the current collection period for the accounting class and scope represented by this object instance.
-Total bytes are derived from TX Bytes plus RX Bytes for the modeled accounting scope.
+Total number of bytes transmitted and received so far during the current collection period for the accounting class and scope represented by this object instance, calculated as TX Bytes plus RX Bytes.
 ]]></Description>
       </Item>
       <Item ID="32">
@@ -251,7 +238,6 @@ A value of zero indicates that the configured byte allowance has been exhausted 
         <Units>B</Units>
         <Description><![CDATA[
 Number of bytes transmitted so far during the current collection period for the accounting class and scope represented by this object instance.
-TX bytes represent usage emitted by the application or accounting scope.
 ]]></Description>
       </Item>
       <Item ID="34">
@@ -263,8 +249,7 @@ TX bytes represent usage emitted by the application or accounting scope.
         <RangeEnumeration/>
         <Units>B</Units>
         <Description><![CDATA[
-Number of bytes received so far during the current collection period for the accounting class and scope represented by this object instance.
-RX bytes represent usage directed to the application or accounting scope when an authoritative inbound accounting source exists.
+Number of bytes received so far during the current collection period for the accounting class and scope represented by this object instance, when an authoritative inbound accounting source exists.
 ]]></Description>
       </Item>
       <Item ID="35">
@@ -276,7 +261,7 @@ RX bytes represent usage directed to the application or accounting scope when an
         <RangeEnumeration/>
         <Units>count</Units>
         <Description><![CDATA[
-Number of packets transmitted so far during the current collection period for the accounting class and scope represented by this object instance. Packet counters are meaningful only for profiles or accounting classes with authoritative packet-level accounting.
+Number of packets transmitted so far during the current collection period for the accounting class and scope represented by this object instance. Packet counters require a reliable packet-level accounting source for the applicable profile or accounting class.
 ]]></Description>
       </Item>
       <Item ID="36">
@@ -288,7 +273,7 @@ Number of packets transmitted so far during the current collection period for th
         <RangeEnumeration/>
         <Units>count</Units>
         <Description><![CDATA[
-Number of packets received so far during the current collection period for the accounting class and scope represented by this object instance. Packet counters are meaningful only for profiles or accounting classes with authoritative packet-level accounting.
+Number of packets received so far during the current collection period for the accounting class and scope represented by this object instance. Packet counters require a reliable packet-level accounting source for the applicable profile or accounting class.
 ]]></Description>
       </Item>
       <Item ID="40">
@@ -462,7 +447,7 @@ Disabled state is represented by Throttle State and Accounting Reason Code where
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Short human-readable diagnostic detail associated with Accounting Reason Code. Consumers SHALL NOT parse or depend on it for interoperable behavior. This Resource SHALL be present when Accounting Reason Code is Other and MAY be present for any other reason when useful. It is not a log field and does not replace a defined reason code.
+Short human-readable diagnostic detail associated with Accounting Reason Code. Consumers SHALL NOT parse or depend on it for interoperable behavior. This Resource SHALL be present when Accounting Reason Code is Other and MAY be present for any other reason when useful.
 ]]></Description>
       </Item>
       <Item ID="60">
@@ -589,7 +574,7 @@ This timestamp does not by itself prove that a new message, quota event, throttl
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Time at which Volume State, Throttle State, or Accounting Reason Code most recently changed. When the Object Instance is initialized, this Resource SHALL represent the time at which the initial values of those Resources were established. This is not limited to the time at which throttling began. The value is encoded as LwM2M Time using Unix epoch seconds. The encoded value does not carry timezone metadata. Device-local accounting period boundaries are interpreted using /3/0/15 Timezone, with fallback to /3/0/14 UTC Offset when Timezone is unavailable, unless a more specific ADM or EMS accounting policy applies. This Resource SHALL always report a valid time at which the current state was established.
+Time at which Volume State, Throttle State, or Accounting Reason Code most recently changed. When the Object Instance is initialized, this Resource SHALL represent the time at which the initial values of those Resources were established. The value is encoded as LwM2M Time using Unix epoch seconds. The encoded value does not carry timezone metadata. Device-local accounting period boundaries are interpreted using /3/0/15 Timezone, with fallback to /3/0/14 UTC Offset when Timezone is unavailable, unless a more specific ADM or EMS accounting policy applies. This Resource SHALL always report a valid time at which the current state was established.
 ]]></Description>
       </Item>
       <Item ID="74">
@@ -601,7 +586,7 @@ Time at which Volume State, Throttle State, or Accounting Reason Code most recen
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Selected evidence summary resource for operations monitoring. This value records the last known time a quota or limit was exhausted for this scope.
+Last known time a quota or limit was exhausted for this scope.
 It may be unavailable when no authoritative quota, limit, or policy source exists.
 The value is encoded as LwM2M Time using Unix epoch seconds.
 The encoded value does not carry timezone metadata. Device-local accounting period boundaries are interpreted using /3/0/15 Timezone, with fallback to /3/0/14 UTC Offset when Timezone is unavailable, unless a more specific ADM or EMS accounting policy applies.
@@ -616,7 +601,7 @@ The encoded value does not carry timezone metadata. Device-local accounting peri
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Selected evidence summary resource for operations monitoring. This value records the last known time an accounting, communication, security, QoS, or enforcement policy violation associated with this scope was recorded.
+Time of the last recorded accounting, communication, security, QoS, or enforcement policy violation for this scope.
 It may be unavailable when no authoritative policy or enforcement evidence source exists.
 The value is encoded as LwM2M Time using Unix epoch seconds.
 The encoded value does not carry timezone metadata. Device-local accounting period boundaries are interpreted using /3/0/15 Timezone, with fallback to /3/0/14 UTC Offset when Timezone is unavailable, unless a more specific ADM or EMS accounting policy applies.
@@ -631,8 +616,7 @@ The encoded value does not carry timezone metadata. Device-local accounting peri
         <RangeEnumeration/>
         <Units>count</Units>
         <Description><![CDATA[
-Selected evidence summary resource for operations monitoring.
-This value records the count of accounting, communication, security, QoS, or enforcement policy violations associated with this scope during the active accounting period.
+Number of accounting, communication, security, QoS, or enforcement policy violations for this scope during the active accounting period.
 It may be unavailable when no authoritative policy or enforcement evidence source exists.
 ]]></Description>
       </Item>

@@ -64,14 +64,12 @@ https://www.omaspecworks.org/about/intellectual-property-rights/
   <Object ObjectType="MODefinition">
     <Name>HostMonitoring</Name>
     <Description1><![CDATA[
-This object provides host-level monitoring information for the GEISA platform, including CPU, memory, storage, process, scheduler, and network interface observability. It also reports the aggregate monitoring state of the host environment, the reason for that state, optional diagnostic detail, and the time of the last state transition.
-
-Resource identifiers are grouped logically with intentional gaps to keep related host monitoring resources together and to allow for future compatible expansion within those groups.
+Reports host CPU, memory, storage, process, scheduler, and network-interface metrics. It also reports aggregate host monitoring state, its reason, optional diagnostic detail, and the last state-transition time. Resource IDs are grouped by function, with gaps reserved for future resources.
 ]]></Description1>
     <ObjectID>3601</ObjectID>
-    <ObjectURN>urn:oma:lwm2m:ext:3601:1.1</ObjectURN>
+    <ObjectURN>urn:oma:lwm2m:ext:3601:2.0</ObjectURN>
     <LWM2MVersion>1.1</LWM2MVersion>
-    <ObjectVersion>1.1</ObjectVersion>
+    <ObjectVersion>2.0</ObjectVersion>
     <MultipleInstances>Single</MultipleInstances>
     <Mandatory>Optional</Mandatory>
     <Resources>
@@ -168,7 +166,7 @@ Number of CPU cores or logical processors available to the host or device.
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-One-minute CPU load average multiplied by 100. This is a scheduler-pressure metric, not CPU utilization percent, and it should not be confused with CPU Usage.
+One-minute CPU load average multiplied by 100, representing scheduler pressure.
 ]]></Description>
       </Item>
       <Item ID="15">
@@ -180,7 +178,7 @@ One-minute CPU load average multiplied by 100. This is a scheduler-pressure metr
         <RangeEnumeration/>
         <Units>%</Units>
         <Description><![CDATA[
-Short-interval CPU utilization sample in deci-percent. This is a sampled utilization value, not the same concept as CPU Load. Divide by 10 to obtain percent usage.
+Short-interval CPU utilization sample in deci-percent. Divide by 10 to obtain percent usage.
 ]]></Description>
       </Item>
       <Item ID="20">
@@ -288,7 +286,7 @@ Total amount of storage currently used on the host.
         <RangeEnumeration/>
         <Units>B</Units>
         <Description><![CDATA[
-Total storage capacity allocated or available for hosted applications on this platform. This represents the total application storage allocation or partition capacity, not the portion currently used.
+Total storage capacity allocated or available for hosted applications on this platform.
 ]]></Description>
       </Item>
       <Item ID="33">
@@ -384,7 +382,7 @@ Link or interface capacity for each included network interface or device, expres
         <RangeEnumeration/>
         <Units>B</Units>
         <Description><![CDATA[
-Cumulative received plus transmitted byte counter, in bytes, for the included network interface. The same Resource Instance index refers to the same network interface or device identified by the Network Devices resource. This is observed traffic volume, not link utilization percentage or rate.
+Cumulative received plus transmitted byte counter, in bytes, for the included network interface. The same Resource Instance index refers to the same network interface or device identified by the Network Devices resource.
 ]]></Description>
       </Item>
       <Item ID="60">
@@ -463,7 +461,7 @@ None applies when no abnormal reason applies. Unspecified means no standardized 
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Short human-readable diagnostic detail associated with Monitoring Reason Code. Consumers SHALL NOT parse or depend on it for interoperable behavior. This Resource SHALL be present when Monitoring Reason Code is Other and MAY be present for any other reason when useful. It is not a log field and does not replace a defined reason code.
+Short human-readable diagnostic detail associated with Monitoring Reason Code. Consumers SHALL NOT parse or depend on it for interoperable behavior. This Resource SHALL be present when Monitoring Reason Code is Other and MAY be present for any other reason when useful.
 ]]></Description>
       </Item>
       <Item ID="63">
