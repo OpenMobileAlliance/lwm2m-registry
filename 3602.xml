@@ -64,14 +64,7 @@ https://www.omaspecworks.org/about/intellectual-property-rights/
 <LWM2M xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.openmobilealliance.org/tech/profiles/LWM2M-v1_1.xsd">
   <Object ObjectType="MODefinition">
     <Name>AppAccounting</Name>
-    <Description1><![CDATA[
-Reports application usage, quotas, limits, throttling and blocking
-state, enforcement evidence, administrative actions, and related
-monitoring information. Multiple Object Instances may represent
-different accounting windows for the same AppID, Accounting Class,
-and Accounting Scope. Usage counters remain relevant even when the
-policy is unlimited.
-]]></Description1>
+    <Description1><![CDATA[Reports application usage, quotas, limits, throttling and blocking state, enforcement evidence, administrative actions, and related monitoring information. Multiple Object Instances may represent different accounting windows for the same AppID, Accounting Class, and Accounting Scope. Usage counters remain relevant even when the policy is unlimited.]]></Description1>
     <ObjectID>3602</ObjectID>
     <ObjectURN>urn:oma:lwm2m:ext:3602:2.0</ObjectURN>
     <LWM2MVersion>1.1</LWM2MVersion>
