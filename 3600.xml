@@ -64,7 +64,7 @@ https://www.omaspecworks.org/about/intellectual-property-rights/
 <LWM2M xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.openmobilealliance.org/tech/profiles/LWM2M-v1_1.xsd">
   <Object ObjectType="MODefinition">
     <Name>AppMessaging</Name>
-    <Description1>Provides application messaging and configuration between an LwM2M Server and applications on an LwM2M Client. Separate Resources carry Server to Client and Client to Server messages. Each Object Instance identifies an application through Resource 4050 (AppID). Resource 4051 links to the corresponding Software Management /9 instance.</Description1>
+    <Description1>Provides application messaging and configuration between an LwM2M Server and applications on an LwM2M Client. Separate Resources carry Server to Client and Client to Server messages. Resource 4050 (AppID) is a system-unique identifier for the logical application within the applicable management domain. Resource 4051 (Software Instance) links to the corresponding Software Management /9 instance.</Description1>
     <ObjectID>3600</ObjectID>
     <ObjectURN>urn:oma:lwm2m:ext:3600:2.0</ObjectURN>
     <LWM2MVersion>1.1</LWM2MVersion>
@@ -101,7 +101,7 @@ https://www.omaspecworks.org/about/intellectual-property-rights/
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Write-only payload for a Server to Client message. Implementations that support /3600 SHALL support this resource as the inbound application-message write surface, subject to authorization and routing policy.
+Write-only payload for a Server to Client message. Implementations that support /3600 SHALL support this resource for inbound application messages, subject to authorization and routing policy.
 ]]></Description>
       </Item>
       <Item ID="1">
@@ -113,7 +113,7 @@ Write-only payload for a Server to Client message. Implementations that support 
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Readable payload for a Client to Server message or the current app-message slot. The resource may be unavailable when no message is pending; durable history is provided by Object /20.
+Readable payload for the current Client to Server message. The resource may be unavailable when no message is pending. Object /20 provides durable message history.
 ]]></Description>
       </Item>
       <Item ID="2">
@@ -125,7 +125,7 @@ Readable payload for a Client to Server message or the current app-message slot.
         <RangeEnumeration>0..255</RangeEnumeration>
         <Units/>
         <Description><![CDATA[
-Indicates the app-message priority for this app-scoped messaging instance.
+Application message delivery priority.
 
 For values 1 through 4, lower numeric values represent higher delivery priority.
 Value 0 (Unspecified) MUST NOT be interpreted as a higher priority than Urgent.
@@ -141,9 +141,9 @@ messages are otherwise eligible for delivery.
 1: Urgent - highest priority; send immediately when possible
 2: Immediate - high priority; send as soon as possible
 3: BestEffort - normal priority; send when resources are available
-4: Latest - lowest priority; retain/send only the latest applicable message
+4: Latest - lowest priority; retain/send only the latest applicable message. Older messages of the same Message Type for the same AppID may be superseded or dropped.
 5-100: Reserved for future GEISA use.
-101-254: Reserved for proprietary use.
+101-254: Reserved for proprietary use, subject to System Operator policy.
 255: Reserved.
 ]]></Description>
       </Item>
@@ -156,19 +156,20 @@ messages are otherwise eligible for delivery.
         <RangeEnumeration>0..254</RangeEnumeration>
         <Units/>
         <Description><![CDATA[
-Classifies the app-message payload carried by this app-scoped messaging instance. Applies to both Client Message (Resource 1) and Server Message (Resource 0). Not all types apply in both directions.
+Application message type. Applies to both Client Message (Resource 1) and Server Message (Resource 0). Supported message types may differ by direction.
 0: UNSPECIFIED - Message type is not specified or not yet classified.
 1: CONFIG - App-facing desired or effective configuration state.
 2: COMMAND - Action request to perform work now or soon.
 3: COMMAND_RESULT - Result of a COMMAND execution, distinct from
 transport-level response acceptance.
 4: STATUS - Current state, lifecycle, readiness, mode, or policy/quota state.
-5: EVENT - Operationally meaningful occurrence worth recording or routing.
+5: EVENT - Application or operational event for reporting or recording.
 6: ALARM - Actionable, high-severity, security, safety, or policy condition requiring prompt attention or special handling.
 7: APP_DATA - Supplemental application-specific data that intentionally does not fit CONFIG, COMMAND, STATUS, EVENT, ALARM, COMMAND_RESULT, or TELEMETRY.
 8: TELEMETRY - Measurement-oriented numeric or structured observations, usually time-series, snapshot, interval, or resource metrics.
 9-100: Reserved for future GEISA use.
 101-254: Reserved for Proprietary use.
+255: Reserved.
 ]]></Description>
       </Item>
       <Item ID="4">
@@ -180,7 +181,7 @@ transport-level response acceptance.
         <RangeEnumeration/>
         <Units>s</Units>
         <Description><![CDATA[
-Requested or default app-message time-to-live for this app-scoped messaging instance, in seconds. A value of 0 indicates no message-specific TTL and allows the platform or EMS to apply default policy. This resource is not event-log retention. Expired messages SHALL NOT be delivered as current app messages, though expiration may be recorded through event or log mechanisms where appropriate.
+Application message time-to-live in seconds. A value of 0 indicates no message-specific TTL and allows the platform or EMS to apply default policy. Expired messages SHALL NOT be delivered as current app messages, though expiration may be recorded through event or log mechanisms where appropriate.
 ]]></Description>
       </Item>
       <Item ID="5">
@@ -192,7 +193,7 @@ Requested or default app-message time-to-live for this app-scoped messaging inst
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Media type for the app-message payload encoding, such as application/json, application/cbor, application/octet-stream, application/protobuf, or a GEISA or vendor-specific media type. This allows routing and interpretation without assuming all message payloads are opaque. This resource does not expose payload history. application/octet-stream may be used for opaque payloads.
+Media type for the app-message payload encoding, such as application/json, application/cbor, application/octet-stream, application/protobuf, or a GEISA or vendor-specific media type. application/octet-stream may be used for opaque payloads.
 ]]></Description>
       </Item>
       <Item ID="6">
@@ -211,9 +212,9 @@ Media type for the app-message payload encoding, such as application/json, appli
         <MultipleInstances>Single</MultipleInstances>
         <Mandatory>Mandatory</Mandatory>
         <Type>Unsigned Integer</Type>
-        <RangeEnumeration/>
+        <RangeEnumeration>8 bytes</RangeEnumeration>
         <Units/>
-        <Description><![CDATA[UTC epoch time in microseconds when the sender created the application message. This is the origin timestamp, not Platform receipt time or EMS receipt time. It applies to both Client to Server and Server to Client messages.]]></Description>
+        <Description><![CDATA[UTC epoch time in microseconds when the sender created the application message. Applies to both Client to Server and Server to Client messages.]]></Description>
       </Item>
     </Resources>
     <Description2><![CDATA[]]></Description2>

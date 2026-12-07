@@ -62,13 +62,7 @@ POSSIBILITY OF SUCH DAMAGE.
   <Object ObjectType="MODefinition">
     <Name>PlatformMonitoring</Name>
     <Description1><![CDATA[
-This LwM2M Object provides aggregate platform-scoped monitoring state for GEISA-capable platform functions, services, queues, APIs, and operational paths.
-
-Resource identifiers are intentionally grouped with gaps between logical sections to allow future GEISA-defined resources to be added near related platform identity, platform monitoring state, related component, monitoring-window, upstream communication, queue, API, and event telemetry, and execute-action resources without renumbering existing resources. Undefined resource identifiers in those gaps are not implemented resources.
-
-The single Object Instance represents the platform's aggregate monitoring view. Values may be produced from bounded read-time checks, recently cached local checks, platform status snapshots, or retained platform telemetry. This Object is intended for authoritative aggregate platform monitoring together with upstream communication, queue, API, and event telemetry.
-
-This Object does not require continuous telemetry collection. It does not imply a daemon, service, process, or engine architecture. Optional resources may be unavailable when the platform does not implement, expose, or retain the corresponding function, counter, timestamp, or aggregate platform state.
+Reports the platform's aggregate monitoring state, including functions, services, queues, APIs, upstream communication, and event telemetry. Resource IDs are grouped by function, with gaps reserved for future GEISA resources. Values may come from bounded read-time checks, recently cached local checks, platform status snapshots, or retained platform telemetry. Continuous telemetry collection is optional. This Object is independent of the platform's process and service architecture. Optional resources may be unavailable when the platform does not implement, expose, or retain the corresponding function, counter, timestamp, or aggregate platform state.
 ]]></Description1>
     <ObjectID>3605</ObjectID>
     <ObjectURN>urn:oma:lwm2m:ext:3605</ObjectURN>
@@ -86,7 +80,7 @@ This Object does not require continuous telemetry collection. It does not imply 
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Human-readable platform name assigned by the platform. This value is intended for display, diagnostics, and log correlation.
+Human-readable platform name assigned by the platform. Used for display, diagnostics, and log correlation.
 ]]></Description>
       </Item>
       <Item ID="2">
@@ -98,7 +92,7 @@ Human-readable platform name assigned by the platform. This value is intended fo
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Platform-local identifier for the aggregate platform instance represented by this Object Instance. This value is intended for correlation with logs, events, and platform diagnostics.
+Platform-local identifier for the aggregate platform instance represented by this Object Instance. Used for correlation with logs, events, and platform diagnostics.
 ]]></Description>
       </Item>
       <Item ID="3">
@@ -229,7 +223,7 @@ This Resource may be omitted when the condition is not attributable to a specifi
         <RangeEnumeration/>
         <Units/>
         <Description><![CDATA[
-Short human-readable diagnostic detail associated with Monitoring Reason Code. Consumers SHALL NOT parse or depend on it for interoperable behavior. This Resource SHALL be present when Monitoring Reason Code is Other and MAY be present for any other reason when useful. It is not a log field and does not replace a defined reason code.
+Short human-readable diagnostic detail associated with Monitoring Reason Code. Consumers SHALL NOT parse or depend on it for interoperable behavior. This Resource SHALL be present when Monitoring Reason Code is Other and MAY be present for any other reason when useful.
 ]]></Description>
       </Item>
       <Item ID="10">
@@ -241,7 +235,7 @@ Short human-readable diagnostic detail associated with Monitoring Reason Code. C
         <RangeEnumeration/>
         <Units>count</Units>
         <Description><![CDATA[
-Number of platform-level restarts during the current monitoring period. This value is not defined as the sum of logical component restarts.
+Number of restarts of the platform itself during the current monitoring period.
 ]]></Description>
       </Item>
       <Item ID="11">

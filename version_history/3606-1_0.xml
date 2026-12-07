@@ -68,7 +68,7 @@ Before the first runtime configuration update, this Object SHALL represent the e
 
 Resource identifiers remain grouped with gaps for future GEISA-defined resources. Effective configuration-value resources retain their existing odd-numbered identifiers. Undefined identifiers in those gaps are not implemented resources.
 
-This Object does not replace native LwM2M configuration for firmware, application lifecycle, cellular, APN, WLAN, bearer selection, remote SIM, or QoS. It does not carry app-domain configuration payloads, report current platform health, or store durable logs or event records. It does not define package-source reconciliation.
+Native LwM2M configuration for firmware, application lifecycle, cellular, APN, WLAN, bearer selection, remote SIM, and QoS remains in its existing Objects. App-domain configuration payloads, current platform health, durable logs and event records, and package-source reconciliation are outside this Object's scope.
 ]]></Description1>
     <ObjectID>3606</ObjectID>
     <ObjectURN>urn:oma:lwm2m:ext:3606</ObjectURN>
@@ -189,7 +189,7 @@ None means the configuration update attempt completed successfully with no failu
         <RangeEnumeration></RangeEnumeration>
         <Units></Units>
         <Description><![CDATA[
-Short human-readable diagnostic detail associated with Configuration Attempt Result Code. Consumers SHALL NOT parse or depend on it for interoperable behavior. It SHALL be present when the result is Other and MAY be present for any other result. It is not a log field and does not replace a defined result code.
+Short human-readable diagnostic detail associated with Configuration Attempt Result Code. Consumers SHALL NOT parse or depend on it for interoperable behavior. It SHALL be present when the result is Other and MAY be present for any other result.
 ]]></Description>
       </Item>
       <Item ID="7">
@@ -277,7 +277,7 @@ Effective platform-side sampling or update cadence in seconds currently used for
         <Description><![CDATA[
 Effective platform-side sampling or update cadence in seconds currently used for GEISA App Accounting data collection and refresh.
 
-This cadence controls how often accounting state is collected, recomputed, or reported. It is distinct from the app accounting collection period represented by resources 200 and 201 in this object.
+This cadence controls how often accounting state is collected, recomputed, or reported. It is distinct from the app accounting collection period represented by Resource 201 in Object 3606.
 ]]></Description>
       </Item>
       <Item ID="41">
@@ -291,7 +291,7 @@ This cadence controls how often accounting state is collected, recomputed, or re
         <Description><![CDATA[
 Effective aggregation or evaluation window in seconds currently used when a more specific GEISA Platform monitoring window is not configured.
 
-This window controls over what duration samples are evaluated for derived values, alerting, health, or upstream update decisions.
+Samples are evaluated over this window for derived values, alerting, health, or upstream update decisions.
 ]]></Description>
       </Item>
       <Item ID="43">
