@@ -34,11 +34,11 @@
 <LWM2M xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.openmobilealliance.org/tech/profiles/LWM2M.xsd">
 	<Object ObjectType="MODefinition">
 		<Name>Sensor Group Device Capabilities</Name>
-		<Description1>This object is used to notify the user about the capabilities supported by the device in respect to Distributed Sensot Group functionality.</Description1>
+		<Description1>This object is used to notify the user about the capabilities supported by the device in respect to Distributed Sensor Group functionality.</Description1>
 		<ObjectID>3461</ObjectID>
-		<ObjectURN>urn:oma:lwm2m:ext:3461:2.0</ObjectURN>
+		<ObjectURN>urn:oma:lwm2m:ext:3461:2.1</ObjectURN>
 		<LWM2MVersion>1.1</LWM2MVersion>
-		<ObjectVersion>2.0</ObjectVersion>
+		<ObjectVersion>2.1</ObjectVersion>
 		<MultipleInstances>Single</MultipleInstances>
 		<Mandatory>Optional</Mandatory>
 		<Resources>
@@ -68,8 +68,8 @@ Bit 4: Transaction support - Automatic fallback
 				<Units/>
 				<Description><![CDATA[The maximum number of sensors and sensor states the device can instantiate.
 This value is calculated by the count of all different sensor objects associated with a sensor groups.
-This value shall be set to 0 if explicit mapping is not supported
-On uCiFi compliant devices support for static explicit mapping is mandatory.]]></Description>
+This value SHALL be set to 0 if explicit mapping is not supported
+On uCIFI compliant devices support for static explicit mapping is mandatory.]]></Description>
 			</Item>
 			<Item ID="3">
 				<Name>Max number of implicit sensors</Name>
@@ -81,7 +81,7 @@ On uCiFi compliant devices support for static explicit mapping is mandatory.]]><
 				<Units/>
 				<Description><![CDATA[The maximum number of sensors and sensor states the device can keep in memory.
 This value is calculated by the count of all different sensor objects associated with a sensor groups.
-This value shall be set to 0 if implicit mapping is not supported.]]></Description>
+This value SHALL be set to 0 if implicit mapping is not supported.]]></Description>
 			</Item>
 			<Item ID="4">
 				<Name>Data Fusion Capabilities</Name>
@@ -100,7 +100,7 @@ Bit 4: MIN
 Bit 5: LAST - The last value reported by any sensor in the group becomes the group state value
 Bit 6: Reserved (Custom 1)
 Bit 7: Reserved (Custom 2)
-If the device supports no fusion capabilities, this resource should be set to 0.]]></Description>
+If the device supports no fusion capabilities, this resource SHOULD be set to 0.]]></Description>
 			</Item>
 			<Item ID="5">
 				<Name>Reset DSG objects</Name>
@@ -138,11 +138,11 @@ Bit 5: implementation supported: IPv4 - Multicast + Unicast - CoAP NON POST to /
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
 				<Description><![CDATA[Set which implementation to use among the supported ones.
-The value should correspond to the bit in resource Supported implementations
+The value corresponds to the bit in resource Supported implementations
 e.g.
 0 = IPv6 - Multicast only - CoAP NON POST to /ucifi/dsg, UDP port 5683 (NoSec), SenML-CBOR (Content-Format 112)
 5 = IPv4 - Multicast + Unicast - CoAP NON POST to /ucifi/dsg, UDP port 5683 (NoSec), SenML-CBOR (Content-Format 112)
-Setting a value that is not supported shall be rejected
+Setting a value that is not supported SHALL be rejected
 ]]></Description>
 			</Item>
 			<Item ID="100">
@@ -154,8 +154,8 @@ Setting a value that is not supported shall be rejected
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
 				<Description><![CDATA[If this resource is implemented, before altering any Distributed Sensor Group instance
-using a create, delete, or write operation, a transaction shall be initiated by writing a random value in this resource.
-If the transaction end is not written with the same value before the timeout expires, the transaction shall be aborted.]]></Description>
+using a create, delete, or write operation, a transaction SHALL be initiated by writing a random value in this resource.
+If the transaction end is not written with the same value before the timeout expires, the transaction SHALL be aborted.]]></Description>
 			</Item>
 			<Item ID="101">
 				<Name>Transaction end</Name>
@@ -165,7 +165,7 @@ If the transaction end is not written with the same value before the timeout exp
 				<Type>Integer</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[If this resource is implemented, it shall be written with the same value that has been previously written
+				<Description><![CDATA[If this resource is implemented, it SHALL be written with the same value that has been previously written
 to the transaction start resource in order to close the current transaction]]></Description>
 			</Item>
 			<Item ID="102">
@@ -176,7 +176,7 @@ to the transaction start resource in order to close the current transaction]]></
 				<Type>Integer</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units>s</Units>
-				<Description><![CDATA[The timeout in seconds after which a transaction that has not been closed shall be aborted. Default = 600 s
+				<Description><![CDATA[The timeout in seconds after which a transaction that has not been closed SHALL be aborted. Default = 600 s
 If a timeout happens the device will set an alarm status and may eventually revert, if supported, to the previous state]]></Description>
 			</Item>
 			<Item ID="103">
