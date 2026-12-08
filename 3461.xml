@@ -138,7 +138,7 @@ Bit 5: implementation supported: IPv4 - Multicast + Unicast - CoAP NON POST to /
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
 				<Description><![CDATA[Set which implementation to use among the supported ones.
-The value corresponds to the bit in resource Supported implementations
+The value SHOULD correspond to the bit in resource Supported implementations
 e.g.
 0 = IPv6 - Multicast only - CoAP NON POST to /ucifi/dsg, UDP port 5683 (NoSec), SenML-CBOR (Content-Format 112)
 5 = IPv4 - Multicast + Unicast - CoAP NON POST to /ucifi/dsg, UDP port 5683 (NoSec), SenML-CBOR (Content-Format 112)

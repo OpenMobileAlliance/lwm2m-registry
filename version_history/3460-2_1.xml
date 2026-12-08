@@ -51,7 +51,7 @@
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
 				<Description><![CDATA[The identifier of the group. This resource can be used to filter the incoming message.
-This resource SHALL match the Group ID resource of the Distributed Sensor Group or, if not specified, the Group Address this specific message is addressed to.
+This resource SHOULD match the Group ID resource of the Distributed Sensor Group or, if not specified, the Group Address this specific message is addressed to.
 Note: in versions of this Object prior to 2.0 this resource was defined as Integer, so implementations of earlier versions may be limited to numerical Group IDs.]]></Description>
 			</Item>
 			<Item ID="1">
@@ -62,7 +62,7 @@ Note: in versions of this Object prior to 2.0 this resource was defined as Integ
 				<Type>Time</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[UNIX timestamp of the time at which the message is sent by the publisher, including when an unchanged sensor state is repeated to refresh it. Note: in versions of this Object prior to 2.1 this resource was described as the time when the measurement was collected.]]></Description>
+				<Description><![CDATA[UNIX timestamp related to the time when the message has been sent by the publisher.]]></Description>
 			</Item>
 			<Item ID="2">
 				<Name>Publisher State URI</Name>
@@ -82,7 +82,7 @@ Note: in versions of this Object prior to 2.0 this resource was defined as Integ
 				<Type>Integer</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[If this resource is omitted, the Publisher State URI SHALL be translated in advance in order to map the physical sensor instance on the publisher to the corresponding publisher ID specified within the Distributed Sensor Group.
+				<Description><![CDATA[If this resource is omitted, the Publisher State URI SHALL be properly translated in advance in order to map the physical sensor instance on the publisher to the corresponding publisher ID specified within the Distributed Sensor Group.
 Otherwise, the real physical sensor instance can be used and the translation has to be performed upon reception]]></Description>
 			</Item>
 			<Item ID="4">

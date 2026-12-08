@@ -70,7 +70,7 @@
 				<Type>String</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[SUBSCRIBER ONLY URI in the format of </Object/Instance/Resource(/ResourceInstance)> (using Core Link syntax) for the last sensor state value published within the group, retrieved from the "Publisher State URI" field (Object 3460, Resource 2) of the last received or sent group message. [default=empty]]]></Description>
+				<Description><![CDATA[SUBSCRIBER ONLY URI in the format of </Object/Instance/Resource(/ResourceInstance)> (using Core Link syntax) for the last sensor state value published within the group, retrieved from the "Remote Sensor State URI" field of the last received or sent group message. [default=empty]]]></Description>
 			</Item>
 			<Item ID="3">
 				<Name>Most recent Sensor Publisher ID</Name>
@@ -102,7 +102,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Type>String</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[PUBLISHER SUBSCRIBER A unique Identifier for the Group that SHOULD be present in every transmission of sensor data linked to the group. If specified, this identifier will be used as the Group ID in the "Distributed Sensor Message" payload, otherwise the Group address will be used. [default=empty]]]></Description>
+				<Description><![CDATA[PUBLISHER SUBSCRIBER A unique Identifier for the Group that SHOULD be present in every transmission of sensor data linked to the group. If specified, this identifier will be used as the Group ID in the "Distributed Group Message" payload, otherwise the Group address will be used. [default=empty]]]></Description>
 			</Item>
 			<Item ID="6">
 				<Name>Shared Sensor information</Name>
@@ -162,7 +162,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Type>Integer</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units>s</Units>
-				<Description><![CDATA[PUBLISHER ONLY Used by publisher nodes, this resource is used when sensor Broadcast criteria is set to either 2 or 3, defining the maximum amount of time that can elapse before a sensor publishes its current state within the group. Ignored if 0 [default=0]]]></Description>
+				<Description><![CDATA[PUBLISHER ONLY Used by publisher nodes, this resource SHOULD be used when sensor Broadcast criteria is set to either 2 or 3, defining the maximum amount of time that can elapse before a sensor publishes its current state within the group. Ignored if 0 [default=0]]]></Description>
 			</Item>
 			<Item ID="12">
 				<Name>Publisher Step interval</Name>
@@ -252,7 +252,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Type>String</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[PUBLISHER ONLY URI in the format of </Object/Instance/Resource(/ResourceInstance)> (using Core Link syntax) pointing to the LwM2M resource instance holding the sensor state that the device publishes into the group. This uses the real address of a local physical sensor, e.g. </3302/0/5500> [default=empty]]]></Description>
+				<Description><![CDATA[PUBLISHER ONLY URI in the format of </Object/Instance/Resource(/ResourceInstance)> (using Core Link syntax) pointing to the LwM2M resource instance holding the sensor state that the device SHOULD publish into the group. This uses the real address of a local physical sensor, e.g. </3302/0/5500> [default=empty]]]></Description>
 			</Item>
 			<Item ID="21">
 				<Name>Local Sensor Publisher ID</Name>
@@ -262,7 +262,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Type>Integer</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[PUBLISHER ONLY The sensor ID used to translate the instance specified within the corresponding "Local Sensor State URI" when publishing new data. In most scenarios Sensor publisher ID SHOULD be unique within the Group (unless some type of overlap/overwrite of the information provided by the different sensors is intended) [default=empty]]]></Description>
+				<Description><![CDATA[PUBLISHER ONLY The sensor ID that SHOULD be used to translate the instance specified within the corresponding "Local Sensor State URI" when publishing new data. In most scenarios Sensor publisher ID SHOULD be unique within the Group (unless some type of overlap/overwrite of the information provided by the different sensors is intended) [default=empty]]]></Description>
 			</Item>
 			<Item ID="22">
 				<Name>Remote Sensor State URI</Name>
@@ -272,7 +272,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Type>String</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[SUBSCRIBER ONLY URI in the format of </Object/Instance/Resource(/ResourceInstance)> (using Core Link syntax) identifying the publishers to be accepted when using static mapping. This also reflects where the sensor state information retrieved from the Sensor Group is locally stored. [default=empty]]]></Description>
+				<Description><![CDATA[SUBSCRIBER ONLY URI in the format of </Object/Instance/Resource(/ResourceInstance)> (using Core Link syntax) identifying the publishers to be accepted when using static mapping. This also reflects where the sensor state information retrieved from the Sensor Group SHOULD be locally stored into. [default=empty]]]></Description>
 			</Item>
 			<Item ID="23">
 				<Name>Group Log</Name>
