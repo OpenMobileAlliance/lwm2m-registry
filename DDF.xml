@@ -3727,6 +3727,20 @@ changed by a LwM2M Bootstrap-Server or Bootstrap from Smartcard and MUST NOT be 
         <Owner>uCIFI</Owner>
         <Source>1</Source>
         <Ver>3.0</Ver>
+        <DDF>version_history/3416-3_0.xml</DDF>
+        <Vorto></Vorto>
+        <DDFLink>1</DDFLink>
+        <TS></TS>
+        <TSLink>0</TSLink>
+    </Item>
+    <Item>
+        <ObjectID>3416</ObjectID>
+        <URN>urn:oma:lwm2m:ext:3416:3.1</URN>
+        <Name>Outdoor lamp controller</Name>
+        <Description>The uCIFI outdoor lamp controller object provides attributes to control, command and monitor outdoor luminaires in streets, in tunnels, on roads and for illumination of park and gardens.</Description>
+        <Owner>uCIFI</Owner>
+        <Source>1</Source>
+        <Ver>3.1</Ver>
         <DDF>3416.xml</DDF>
         <Vorto></Vorto>
         <DDFLink>1</DDFLink>
@@ -5671,14 +5685,14 @@ changed by a LwM2M Bootstrap-Server or Bootstrap from Smartcard and MUST NOT be 
      <Item>
         <ObjectID>10287</ObjectID>
         <URN>urn:oma:lwm2m:x:10287</URN>
-        <Name>TBD</Name>
-        <Description>Reservation 10287</Description>
-        <Owner>TBD</Owner>
+        <Name>Water Meter High Flow Alarm</Name>
+        <Description>Where supported by the meter this is an alarm that should be raised if the meter detects a flow rate above a pre-configured threshold.</Description>
+        <Owner>South East Water Corporation</Owner>
         <Source>2</Source>
         <Ver>1.0</Ver>
-        <DDF></DDF>
+        <DDF>10287.xml</DDF>
         <Vorto></Vorto>
-        <DDFLink>0</DDFLink>
+        <DDFLink>1</DDFLink>
         <TS></TS>
         <TSLink>0</TSLink>
     </Item>
@@ -5741,28 +5755,28 @@ changed by a LwM2M Bootstrap-Server or Bootstrap from Smartcard and MUST NOT be 
     <Item>
         <ObjectID>10293</ObjectID>
         <URN>urn:oma:lwm2m:x:10293</URN>
-        <Name>TBD</Name>
-        <Description>Reservation 10293</Description>
-        <Owner>TBD</Owner>
+        <Name>Wind Speed Readings</Name>
+        <Description>Periodic wind speed measurements</Description>
+        <Owner>South East Water Corporation</Owner>
         <Source>2</Source>
         <Ver>1.0</Ver>
-        <DDF></DDF>
+        <DDF>10293.xml</DDF>
         <Vorto></Vorto>
-        <DDFLink>0</DDFLink>
+        <DDFLink>1</DDFLink>
         <TS></TS>
         <TSLink>0</TSLink>
     </Item>
 	<Item>
         <ObjectID>10294</ObjectID>
         <URN>urn:oma:lwm2m:x:10294</URN>
-        <Name>TBD</Name>
-        <Description>Reservation 10294</Description>
-        <Owner>TBD</Owner>
+        <Name>High Wind Alarm</Name>
+        <Description>This alarm should be raised if a wind speed is detected above a pre-configured threshold.</Description>
+        <Owner>South East Water Corporation</Owner>
         <Source>2</Source>
         <Ver>1.0</Ver>
-        <DDF></DDF>
+        <DDF>10294.xml</DDF>
         <Vorto></Vorto>
-        <DDFLink>0</DDFLink>
+        <DDFLink>1</DDFLink>
         <TS></TS>
         <TSLink>0</TSLink>
     </Item>
@@ -7605,6 +7619,20 @@ The Object also allows steering the device towards a particular PLMN, or, to a p
         <DDF>10539.xml</DDF>
         <Vorto></Vorto>
         <DDFLink>1</DDFLink>
+        <TS></TS>
+        <TSLink>0</TSLink>
+    </Item>
+    <Item>
+        <ObjectID>10540</ObjectID>
+        <URN>urn:oma:lwm2m:x:10540</URN>
+        <Name>TBD</Name>
+        <Description>Reservation 10540</Description>
+        <Owner>TBD</Owner>
+        <Source>2</Source>
+        <Ver>1.0</Ver>
+        <DDF></DDF>
+        <Vorto></Vorto>
+        <DDFLink>0</DDFLink>
         <TS></TS>
         <TSLink>0</TSLink>
     </Item>
