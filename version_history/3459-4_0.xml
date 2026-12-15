@@ -36,9 +36,9 @@
 		<Name>Distributed Sensor Group</Name>
 		<Description1>The uCIFI Distributed Sensor Group allows to configure a device to publish or subscribe to device-to-device communication.</Description1>
 		<ObjectID>3459</ObjectID>
-		<ObjectURN>urn:oma:lwm2m:ext:3459:3.1</ObjectURN>
+		<ObjectURN>urn:oma:lwm2m:ext:3459:4.0</ObjectURN>
 		<LWM2MVersion>1.1</LWM2MVersion>
-		<ObjectVersion>3.1</ObjectVersion>
+		<ObjectVersion>4.0</ObjectVersion>
 		<MultipleInstances>Multiple</MultipleInstances>
 		<Mandatory>Optional</Mandatory>
 		<Resources>
@@ -50,7 +50,7 @@
 				<Type>Float</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[The current output state of the sensor Group, derived either from the latest sensor state published to the group, or computed based on all sensor inputs when data Fusion Operation is used [default=NaN]]]></Description>
+				<Description><![CDATA[The current output state of the sensor Group, derived either from the latest sensor state published to the group, or computed based on all sensor inputs when data Fusion Operation is used [default=NaN or omitted]]]></Description>
 			</Item>
 			<Item ID="1">
 				<Name>Most recent group activity</Name>
@@ -67,7 +67,7 @@
 				<Operations>R</Operations>
 				<MultipleInstances>Single</MultipleInstances>
 				<Mandatory>Optional</Mandatory>
-				<Type>String</Type>
+				<Type>Corelnk</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
 				<Description><![CDATA[SUBSCRIBER ONLY URI in the format of </Object/Instance/Resource(/ResourceInstance)> (using Core Link syntax) for the last sensor state value published within the group, retrieved from the "Remote Sensor State URI" field of the last received or sent group message. [default=empty]]]></Description>
@@ -90,7 +90,7 @@
 				<Type>String</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[PUBLISHER SUBSCRIBER The addresses (either multicast or unicast) that all devices belonging to the group need to communicate with, 
+				<Description><![CDATA[PUBLISHER SUBSCRIBER The addresses canonical form (IPv6) or dotted-decimal (IPv4), either multicast or unicast that all devices belonging to the group need to communicate with, 
 either by publishing sensor data to them or by subscribing to sensor data from them.
 Note: in versions of this Object prior to 2.0 only one address was supported [default=empty]]]></Description>
 			</Item>
@@ -102,7 +102,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Type>String</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[PUBLISHER SUBSCRIBER A unique Identifier for the Group that SHOULD be present in every transmission of sensor data linked to the group. If specified, this identifier will be used as the Group ID in the "Distributed Group Message" payload, otherwise the Group address will be used. [default=empty]]]></Description>
+				<Description><![CDATA[PUBLISHER SUBSCRIBER A unique Identifier in plain text for the Group that SHOULD be present in every transmission of sensor data linked to the group. If specified, this identifier will be used as the Group ID in the "Distributed Sensor Message" payload, otherwise the Group address will be used. [default=empty]]]></Description>
 			</Item>
 			<Item ID="6">
 				<Name>Shared Sensor information</Name>
@@ -113,16 +113,6 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
 				<Description><![CDATA[PUBLISHER ONLY Sensor information to be included in the payload of the "Distributed Sensor Message" notifications sent within the group: 0: Sensor state information - Only the current state of a sensor is to be sent 1: All sensor information - A device publishing sensor updates into the group SHOULD include within the notification payload all sensor object resources. These will depend on the sensor but may include for example "sensor type", "reading timestamp", "hold time", etc. When not defined the only sensor information to be sent to the group MUST be its up-to-date state information, no other sensor related information is to be sent. [default=0]]]></Description>
-			</Item>
-			<Item ID="7">
-				<Name>Quality of service</Name>
-				<Operations>RW</Operations>
-				<MultipleInstances>Single</MultipleInstances>
-				<Mandatory>Optional</Mandatory>
-				<Type>String</Type>
-				<RangeEnumeration></RangeEnumeration>
-				<Units/>
-				<Description><![CDATA[PUBLISHER ONLY If the underlying transport technology supports QoS, this resource can be used to set the buffering and forwarding priority of this sensor data within the network. [default=empty]]]></Description>
 			</Item>
 			<Item ID="8">
 				<Name>Hop Limit</Name>
@@ -182,7 +172,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Type>Float</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[PUBLISHER ONLY Data is sent only if greater than or equal min threshold. Ignored if omitted or NaN [default=NaN]]]></Description>
+				<Description><![CDATA[PUBLISHER ONLY Data is sent only if greater than or equal min threshold. Ignored if omitted or NaN [default=NaN or omitted]]]></Description>
 			</Item>
 			<Item ID="14">
 				<Name>Max Threshold</Name>
@@ -192,7 +182,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Type>Float</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[PUBLISHER ONLY Data is sent only if less than or equal max threshold. Ignored if omitted or NaN [default=NaN]]]></Description>
+				<Description><![CDATA[PUBLISHER ONLY Data is sent only if less than or equal max threshold. Ignored if omitted or NaN [default=NaN or omitted]]]></Description>
 			</Item>
 			<Item ID="15">
 				<Name>Auto Clear Validity Time</Name>
@@ -222,7 +212,18 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Type>Integer</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[SUBSCRIBER ONLY The data fusion operation to be performed between resources pointed by local sensor state URIs and remote sensor state URIs (or their implicitly allocated equivalent value). To be noted that the operation is normally applicable to numerical values only (for Boolean values, 0 = false, else = true) 0: No fusion is to be performed 1: OR 2: AND 3: ADD 4: MAX 5: MIN 6: LAST - The last value reported by any sensor in the group (based on order of reception) becomes the group state value 7: Reserved (Custom 1) 8: Reserved (Custom 2)]]></Description>
+				<Description><![CDATA[SUBSCRIBER ONLY The data fusion operation to be performed between resources pointed by local sensor state URIs and remote sensor state URIs (or their implicitly allocated equivalent value).		
+To be noted that the operation is normally applicable to numerical values only (for Boolean values, 0 = false, else = true)
+The value directly reflects the capabilities exposed in resource 4 of Object 3461, mapping to the bit position + 1
+0: No fusion is to be performed
+1: OR
+2: AND
+3: ADD
+4: MAX
+5: MIN
+6: LAST - The last value reported by any sensor in the group (based on order of reception) becomes the group state value
+7: Reserved (Custom 1)
+8: Reserved (Custom 2)]]></Description>
 			</Item>
 			<Item ID="18">
 				<Name>Remote Sensors Dynamic Mapping</Name>
@@ -249,7 +250,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Operations>RW</Operations>
 				<MultipleInstances>Multiple</MultipleInstances>
 				<Mandatory>Optional</Mandatory>
-				<Type>String</Type>
+				<Type>Corelnk</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
 				<Description><![CDATA[PUBLISHER ONLY URI in the format of </Object/Instance/Resource(/ResourceInstance)> (using Core Link syntax) pointing to the LwM2M resource instance holding the sensor state that the device SHOULD publish into the group. This uses the real address of a local physical sensor, e.g. </3302/0/5500> [default=empty]]]></Description>
@@ -269,7 +270,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Operations>RW</Operations>
 				<MultipleInstances>Multiple</MultipleInstances>
 				<Mandatory>Optional</Mandatory>
-				<Type>String</Type>
+				<Type>Corelnk</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
 				<Description><![CDATA[SUBSCRIBER ONLY URI in the format of </Object/Instance/Resource(/ResourceInstance)> (using Core Link syntax) identifying the publishers to be accepted when using static mapping. This also reflects where the sensor state information retrieved from the Sensor Group SHOULD be locally stored into. [default=empty]]]></Description>
@@ -302,7 +303,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Type>String</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[PUBLISHER ONLY 64-bit unique identifier associated to the specific Publisher ID, to be included when publishing new data [default=empty]]]></Description>
+				<Description><![CDATA[PUBLISHER ONLY EUI-64 unique identifier associated to the specific Publisher ID in IEEE official format (Hyphen-separated uppercase octets), to be included when publishing new data [default=empty]]]></Description>
 			</Item>
 		</Resources>
 		<Description2/>

@@ -50,7 +50,8 @@
 				<Type>Integer</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[Specifies the capabilities supported by the device to manage and store remote sensors information retrieved from the sensor group as a Bit Mask:
+				<Description><![CDATA[Specifies the capabilities supported by the device to manage and store remote sensors information retrieved from the sensor group as a Bit Mask
+represented as a binary signed integer in network byte order, and in two's complement representation. Using positive values is recommended to avoid ambiguities with byte order and negative values.
 Bit 0: Dynamic mapping support - Remote sensors can be discovered as new messages are received. If explicit mapping is required, new corresponding object instances will be automatically created
 Bit 1: Implicit mapping support - Sensor state is maintained on an implementation specific internal database instead of being reflected into local objects
 Bit 2: Auto clear support - Automatic clear to the default value is supported after validity time is expired
@@ -91,7 +92,9 @@ This value SHALL be set to 0 if implicit mapping is not supported.]]></Descripti
 				<Type>Integer</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[Specifies the data fusion algorithms supported by the device represented as a bitmask:
+				<Description><![CDATA[Specifies the data fusion algorithms supported by the device represented as a bitmask
+represented as a binary signed integer in network byte order, and in two's complement representation.
+Using positive values is recommended to avoid ambiguities with byte order and negative values.
 Bit 0: OR
 Bit 1: AND
 Bit 2: ADD

@@ -4715,12 +4715,12 @@ changed by a LwM2M Bootstrap-Server or Bootstrap from Smartcard and MUST NOT be 
     </Item>
     <Item>
         <ObjectID>3459</ObjectID>
-        <URN>urn:oma:lwm2m:ext:3459:3.1</URN>
+        <URN>urn:oma:lwm2m:ext:3459:4.0</URN>
         <Name>Distributed Sensor Group</Name>
         <Description>The uCIFI Distributed Sensor Group allows to configure a device to publish or subscribe to device-to-device communication.</Description>
         <Owner>uCIFI</Owner>
         <Source>1</Source>
-        <Ver>3.1</Ver>
+        <Ver>4.0</Ver>
         <DDF>3459.xml</DDF>
         <Vorto></Vorto>
         <DDFLink>1</DDFLink>
@@ -4771,12 +4771,12 @@ changed by a LwM2M Bootstrap-Server or Bootstrap from Smartcard and MUST NOT be 
     </Item>
     <Item>
         <ObjectID>3460</ObjectID>
-        <URN>urn:oma:lwm2m:ext:3460:2.1</URN>
+        <URN>urn:oma:lwm2m:ext:3460:3.0</URN>
         <Name>Distributed Sensor Message</Name>
         <Description>The uCIFI Distributed Sensor Message provides the format of data being exchanged within the Distributed Sensor Group communication.</Description>
         <Owner>uCIFI</Owner>
         <Source>1</Source>
-        <Ver>2.1</Ver>
+        <Ver>3.0</Ver>
         <DDF>3460.xml</DDF>
         <Vorto></Vorto>
         <DDFLink>1</DDFLink>
