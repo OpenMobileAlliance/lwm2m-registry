@@ -50,7 +50,7 @@
 				<Type>Float</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[The current output state of the sensor Group, derived either from the latest sensor state published to the group, or computed based on all sensor inputs when data Fusion Operation is used [default=NaN or omitted]]]></Description>
+				<Description><![CDATA[The current output state of the sensor Group, derived either from the latest sensor state published to the group, or computed based on all sensor inputs when data Fusion Operation is used]]></Description>
 			</Item>
 			<Item ID="1">
 				<Name>Most recent group activity</Name>
@@ -172,7 +172,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Type>Float</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[PUBLISHER ONLY Data is sent only if greater than or equal min threshold. Ignored if omitted or NaN [default=NaN or omitted]]]></Description>
+				<Description><![CDATA[PUBLISHER ONLY Data is sent only if greater than or equal min threshold.]]></Description>
 			</Item>
 			<Item ID="14">
 				<Name>Max Threshold</Name>
@@ -182,7 +182,7 @@ Note: in versions of this Object prior to 2.0 only one address was supported [de
 				<Type>Float</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units/>
-				<Description><![CDATA[PUBLISHER ONLY Data is sent only if less than or equal max threshold. Ignored if omitted or NaN [default=NaN or omitted]]]></Description>
+				<Description><![CDATA[PUBLISHER ONLY Data is sent only if less than or equal max threshold.]]></Description>
 			</Item>
 			<Item ID="15">
 				<Name>Auto Clear Validity Time</Name>
