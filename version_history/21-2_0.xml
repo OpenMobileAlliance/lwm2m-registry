@@ -3,21 +3,21 @@
 <!--
 FILE INFORMATION
 
-OMA Permanent Document
-   File: OMA-SUP-XML_21-V2_0-20211123-A.xml
-   Path: http://www.openmobilealliance.org/release/ObjLwM2M_OSCORE/
-
 OMNA LwM2M Registry
    Path: https://github.com/OpenMobileAlliance/lwm2m-registry
    Name: 21.xml
 
 NORMATIVE INFORMATION
 
+  Information about this file can be found in the latest revision of
+
+  OMA-TS-LightweightM2M_Core-V1_2_2
+
   Send comments to https://github.com/OpenMobileAlliance/OMA_LwM2M_for_Developers/issues
 
 LEGAL DISCLAIMER
 
-  Copyright 2021 Open Mobile Alliance.
+  Copyright 2021-2024 Open Mobile Alliance.
 
   Redistribution and use in source and binary forms, with or without
   modification, are permitted provided that the following conditions
@@ -54,8 +54,7 @@ LEGAL DISCLAIMER
 <LWM2M xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.openmobilealliance.org/tech/profiles/LWM2M-v1_1.xsd">
   <Object ObjectType="MODefinition">
 		<Name>LWM2M OSCORE</Name>
-		<Description1><![CDATA[This LwM2M Object provides the keying material and related information of a LwM2M Client appropriate to access a specified LwM2M Server using OSCORE. One Object Instance MAY address a LwM2M Bootstrap-Server. These LwM2M Object Resources MUST only be changed by a LwM2M Bootstrap-Server or Bootstrap from Smartcard and MUST NOT be accessible by any other LwM2M Server.
-Instances of this Object are linked from Instances of Object 0 using the OSCORE Security Mode Resource of Object 0. Instances of this Object MUST NOT be linked from more than one Instance of Object 0.]]></Description1>
+		<Description1><![CDATA[This LwM2M Object provides the keying material and related information of a LwM2M Client appropriate to access a specified LwM2M Server using OSCORE. One Object Instance MAY address a LwM2M Bootstrap-Server. These LwM2M Object Resources MUST only be changed by a LwM2M Bootstrap-Server or Bootstrap from Smartcard and MUST NOT be accessible by any other LwM2M Server. Instances of this Object are linked from Instances of Object 0 using the OSCORE Security Mode Resource of Object 0. Instances of this Object MUST NOT be linked from more than one Instance of Object 0. If the "LAKE Key Establishment" Resource is defined, the other LwM2M OSCORE Object Resources MAY be left uninstantiated, and populated after completing the LAKE protocol.]]></Description1>
 		<ObjectID>21</ObjectID>
 		<ObjectURN>urn:oma:lwm2m:oma:21:2.0</ObjectURN>
 		<LWM2MVersion>1.1</LWM2MVersion>
@@ -70,7 +69,7 @@ Instances of this Object are linked from Instances of Object 0 using the OSCORE 
 				<Type>Opaque</Type>
 				<RangeEnumeration></RangeEnumeration>
 				<Units></Units>
-				<Description><![CDATA[This resource MUST be used to store the pre-shared key used in LwM2M Client and LwM2M Server/Bootstrap-Server, called the Master Secret.  ]]></Description>
+				<Description><![CDATA[This resource MUST be used to store the shared key used in LwM2M Client and LwM2M Server/Bootstrap-Server, called the Master Secret.  ]]></Description>
 			</Item>
 			<Item ID="1"><Name>OSCORE Sender ID</Name>
 				<Operations></Operations>
@@ -126,7 +125,17 @@ Instances of this Object are linked from Instances of Object 0 using the OSCORE 
 				<RangeEnumeration></RangeEnumeration>
 				<Units></Units>
 				<Description><![CDATA[This resource MUST be used to store an OSCORE identifier called ID Context. This identifier is used to identify the Common Context and derive the security context used by OSCORE.]]></Description>
-			</Item></Resources>
+			</Item>
+            <Item ID="7"><Name>LAKE Key Establishment</Name>
+                <Operations></Operations>
+                <MultipleInstances>Single</MultipleInstances>
+                <Mandatory>Optional</Mandatory>
+                <Type>Objlnk</Type>
+                <RangeEnumeration></RangeEnumeration>
+                <Units></Units>
+                <Description><![CDATA[If this resource is defined, it provides a link to the LAKE Object Instance and LAKE MUST be used by the LwM2M Client with the linked LAKE Object Instance.]]></Description>
+            </Item>
+        </Resources>
 			<Description2><![CDATA[]]></Description2>
 	</Object>
 </LWM2M>
