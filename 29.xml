@@ -59,8 +59,8 @@ LEGAL DISCLAIMER
 
 <LWM2M xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.openmobilealliance.org/tech/profiles/LWM2M-v1_1.xsd" >
     <Object ObjectType="MODefinition">
-        <Name>LAKE</Name>
-        <Description1><![CDATA[This LwM2M Object provides the keying material and configuration to derive a security context using the Lightweight Authenticated Key Exchange (LAKE) defined in RFC 9528, formerly known as EDHOC. These LwM2M Object Resources MUST only be changed by a LwM2M Bootstrap-Server or Bootstrap from Smartcard and MUST NOT be accessible by any other LwM2M Server.]]></Description1>
+        <Name>LwM2M LAKE</Name>
+        <Description1><![CDATA[This LwM2M Object provides the keying material and configuration to establish an OSCORE Security Context using the Lightweight Authenticated Key Exchange (LAKE) protocol defined in RFC 9528, formerly known as EDHOC. These LwM2M Object Resources MUST only be changed by a LwM2M Bootstrap-Server or Bootstrap from Smartcard and MUST NOT be accessible by any other LwM2M Server. Instances of this Object are linked from Instances of Object 21 using the LAKE Key Establishment Resource of Object 21. Instances of this Object MUST NOT be linked from more than one Instance of Object 21.]]></Description1>
         <ObjectID>29</ObjectID>
         <ObjectURN>urn:oma:lwm2m:oma:29</ObjectURN>
         <LWM2MVersion>1.1</LWM2MVersion>
@@ -69,45 +69,44 @@ LEGAL DISCLAIMER
         <Mandatory>Optional</Mandatory>
         <Resources>
             <Item ID="0">
-                <Name>Peer Public Key Identifier</Name>
+                <Name>Peer Public Key Credential Identifier</Name>
                 <Operations></Operations>
                 <MultipleInstances>Single</MultipleInstances>
                 <Mandatory>Optional</Mandatory>
                 <Type>Opaque</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[This parameter MUST NOT be present if method = 4. The ID_CRED_x of the credential stored in Peer Public Key.]]></Description>
+                <Description><![CDATA[This resource MUST NOT be instantiated if the Method resource has value 4. This resource stores the ID_CRED_x identifying the credential stored in the Peer Public Key Credential resource.]]></Description>
             </Item>
             <Item ID="1">
-                <Name>Peer Public Key</Name>
+                <Name>Peer Public Key Credential</Name>
                 <Operations></Operations>
                 <MultipleInstances>Single</MultipleInstances>
                 <Mandatory>Optional</Mandatory>
                 <Type>Opaque</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[This parameter MUST NOT be present if method = 4. Stores the Peer's public credential.]]></Description>
+                <Description><![CDATA[This resource MUST NOT be instantiated if the Method resource has value 4. This resource stores the peer's public key credential.]]></Description>
             </Item>
             <Item ID="2">
-                <Name>Client Key Identifier</Name>
+                <Name>Client Public Key Credential Identifier</Name>
                 <Operations></Operations>
                 <MultipleInstances>Single</MultipleInstances>
                 <Mandatory>Optional</Mandatory>
                 <Type>Opaque</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[This parameter MUST NOT be present if method = 4. The ID_CRED_x of the credential stored in Client Public Key. If this Resource is null or not instantiated, the LwM2M Client is to generate the ID_CRED_x matching the Client Public Key.]]></Description>
+                <Description><![CDATA[This resource MUST NOT be instantiated if the Method resource has value 4. This resource stores the ID_CRED_x identifying the credential stored in the Client Public Key Credential resource. If the Method resource does not have value 4, and this resource is null or not instantiated, the LwM2M Client is to generate the ID_CRED_x matching the Client Public Key Credential resource.]]></Description>
             </Item>
             <Item ID="3">
-                <Name>Client Public Key</Name>
+                <Name>Client Public Key Credential</Name>
                 <Operations></Operations>
                 <MultipleInstances>Single</MultipleInstances>
                 <Mandatory>Optional</Mandatory>
                 <Type>Opaque</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[This parameter MUST NOT be present if method = 4. Stores the LwM2M Client's public credential.
-If this Resource is null or not instantiated, the LwM2M Client is to use OOB credentials (e.g. by using EST), and the "Private Key" Resource must be null or not instantiated.]]></Description>
+                <Description><![CDATA[This resource MUST NOT be instatiated if the Method resource has value 4. This resource stores the LwM2M Client's public key credential.  If the Method resource does not have value 4, and this resource is null or not instantiated, the LwM2M Client is to use credentials obtained via other means (e.g. by using EST), and the Private Key resource MUST be null or not instantiated.]]></Description>
             </Item>
             <Item ID="4">
                 <Name>Private Key</Name>
@@ -117,8 +116,7 @@ If this Resource is null or not instantiated, the LwM2M Client is to use OOB cre
                 <Type>Opaque</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[This parameter MUST NOT be present if method = 4. Stores the LwM2M Client's private key.
-If this Resource is null or not instantiated, the LwM2M Client is to use OOB credentials (e.g. by using EST), and the Client Public Key Resource must be null or not instantiated.]]></Description>
+                <Description><![CDATA[This resource MUST NOT be instantiated if the Method resource has value 4. This resource stores the LwM2M Client's private key. If the Method resource does not have value 4, and this resource is null or not instantiated, the LwM2M Client is to use credentials obtained via other means (e.g. by using EST), and the Client Public Key Credential resource MUST be null or not instantiated.]]></Description>
             </Item>
             <Item ID="5">
                 <Name>Method</Name>
@@ -128,7 +126,7 @@ If this Resource is null or not instantiated, the LwM2M Client is to use OOB cre
                 <Type>Integer</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[The authentication method type value to use for non-resumption authentication, as defined in https://www.iana.org/assignments/edhoc/edhoc.xhtml#edhoc-method-types.]]></Description>
+                <Description><![CDATA[This resource stores the numeric identifier of the LAKE authentication method to use for non-resumption authentication, as defined in https://www.iana.org/assignments/edhoc/edhoc.xhtml#edhoc-method-types.]]></Description>
             </Item>
             <Item ID="6">
                 <Name>Initiator</Name>
@@ -138,7 +136,7 @@ If this Resource is null or not instantiated, the LwM2M Client is to use OOB cre
                 <Type>Boolean</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[Indicates if the LwM2M Client is the LAKE Initiator. If this Resource is not instantiated, the default value is True.]]></Description>
+                <Description><![CDATA[This resource has value True if the LwM2M Client is the LAKE Initiator, or False otherwise. If this resource is not instantiated, its default value is True.]]></Description>
             </Item>
             <Item ID="7">
                 <Name>Selected Cipher Suite</Name>
@@ -148,7 +146,7 @@ If this Resource is null or not instantiated, the LwM2M Client is to use OOB cre
                 <Type>Integer</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[The label of the LAKE cipher suite to use as the selected cipher suite. If the Initiator Resource is set to True, this Resource must be instantiated.]]></Description>
+                <Description><![CDATA[This resource stores the numeric identifier of the LAKE cipher suite to use as the selected cipher suite, as defined in https://www.iana.org/assignments/edhoc#edhoc-cipher-suites. If the Initiator resource has value True, this resource MUST be instantiated.]]></Description>
             </Item>
             <Item ID="8">
                 <Name>Pre-Shared Key</Name>
@@ -158,7 +156,7 @@ If this Resource is null or not instantiated, the LwM2M Client is to use OOB cre
                 <Type>Opaque</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[This parameter MUST be present if and only if method = 4. The binary value is the external PSK to use for non-resumption authentication with method 4.]]></Description>
+                <Description><![CDATA[This resource MUST be instantiated if and only if the Method resource has value 4 (draft-ietf-lake-edhoc-psk). This resource stores the external PSK to use for non-resumption authentication with the LAKE authentication method 4.]]></Description>
             </Item>
             <Item ID="9">
                 <Name>Peer PSK Credential</Name>
@@ -168,7 +166,7 @@ If this Resource is null or not instantiated, the LwM2M Client is to use OOB cre
                 <Type>Opaque</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[This parameter MUST be present if and only if method = 4. The binary value is the authentication credential of the peer, which is associated with the external PSK specified by the parameter 'Pre-Shared Key'.]]></Description>
+                <Description><![CDATA[This resource MUST be instantiated if and only if the Method resource has value 4 (draft-ietf-lake-edhoc-psk). This resource stores the authentication credential of the peer, which is associated with the external PSK stored by the Pre-Shared Key resource.]]></Description>
             </Item>
             <Item ID="10">
                 <Name>Client PSK Credential</Name>
@@ -178,7 +176,7 @@ If this Resource is null or not instantiated, the LwM2M Client is to use OOB cre
                 <Type>Opaque</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[This parameter MUST be present if and only if method = 4. The binary value is the authentication credential of the client, which is associated with the external PSK specified by the parameter 'Pre-Shared Key'.]]></Description>
+                <Description><![CDATA[This resource MUST be instantiated if and only if the Method resource has value 4 (draft-ietf-lake-edhoc-psk). This resource stores the authentication credential of the LwM2M Client, which is associated with the external PSK stored by the Pre-Shared Key resource.]]></Description>
             </Item>
             <Item ID="11">
                 <Name>Pre-Shared Key Identifier</Name>
@@ -188,7 +186,7 @@ If this Resource is null or not instantiated, the LwM2M Client is to use OOB cre
                 <Type>Opaque</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[This parameter MUST be present if and only if method = 4. The binary value is the ID_CRED_PSK that identifies: the external PSK specified by the parameter 'Pre-Shared Key', the authentication credential specified by the parameter 'Peer PSK Credential', and the authentication credential specified by the parameter 'Client PSK Credential'.]]></Description>
+                <Description><![CDATA[This resource MUST be instantiated if and only if the Method resource has value 4 (draft-ietf-lake-edhoc-psk). This resource stores the ID_CRED_PSK that identifies: the external PSK stored by the Pre-Shared Key resource, the authentication credential stored by the Peer PSK Credential resource, and the authentication credential stored by the Client PSK Credential resource.]]></Description>
             </Item>
             <Item ID="12">
                 <Name>Pre-Shared Key Associated Hash Algorithm</Name>
@@ -198,8 +196,7 @@ If this Resource is null or not instantiated, the LwM2M Client is to use OOB cre
                 <Type>Integer</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[This parameter MUST be present if and only if method = 4. Its integer value is taken from the COSE Algorithms registry, and it indicates the hash algorithm associated with the external PSK specified by the parameter 'Pre-Shared Key'. If the parameter 'Selected Cipher Suite' is present, the hash algorithm associated with the external PSK MUST be the same as the LAKE Hash Algorithm of the LAKE cipher suite specified by the parameter 'Selected Cipher Suite'.
-        ]]></Description>
+                <Description><![CDATA[This resource MUST be instantiated if and only if the Method resource has value 4 (draft-ietf-lake-edhoc-psk). This resource takes its value from the COSE Algorithms registry at https://www.iana.org/assignments/cose#algorithms, and it indicates the hash algorithm associated with the external PSK stored by the Pre-Shared Key resource. If the Selected Cipher Suite resource is instantiated, the hash algorithm associated with the external PSK MUST be the same as the LAKE Hash Algorithm of the LAKE cipher suite specified by the Selected Cipher Suite resource.]]></Description>
             </Item>
             <Item ID="13">
                 <Name>PSK Resumption</Name>
@@ -209,7 +206,7 @@ If this Resource is null or not instantiated, the LwM2M Client is to use OOB cre
                 <Type>Boolean</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[Indicates if the peer supports PSK-based resumption. If this Resource is not instantiated, the default value is False.]]></Description>
+                <Description><![CDATA[This resource has value True if the peer supports PSK-based resumption using the LAKE authentication method 4 (draft-ietf-lake-edhoc-psk), or False otherwise. If this resource is not instantiated, its default value is False.]]></Description>
             </Item>
             <Item ID="14">
                 <Name>Peer LAKE CoAP URI Path</Name>
@@ -219,22 +216,23 @@ If this Resource is null or not instantiated, the LwM2M Client is to use OOB cre
                 <Type>String</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[The LAKE CoAP URI path on the Server to use.
-If this Resource is not instantiated, the default value is "/.well-known/edhoc" when using CoAP.]]></Description>
+                <Description><![CDATA[This resource stores the CoAP URI path of the resource hosted at the peer, which the LwM2M Client targets when running LAKE transported by CoAP. If this resource is not instantiated, its default value is "/.well-known/edhoc".]]></Description>
             </Item>
             <Item ID="15">
-                <Name>EDHOC + OSCORE Combined Request Support</Name>
+                <Name>LAKE + OSCORE Combined Request Support</Name>
                 <Operations></Operations>
                 <MultipleInstances>Single</MultipleInstances>
                 <Mandatory>Optional</Mandatory>
                 <Type>Boolean</Type>
                 <RangeEnumeration></RangeEnumeration>
                 <Units></Units>
-                <Description><![CDATA[Indicates if the peer supports LAKE + OSCORE combined requests as defined in RFC 9668, where those are denoted as EDHOC + OSCORE combined requests. If this Resource is not instantiated, the default value is True.]]></Description>
+                <Description><![CDATA[This resource has value True if the peer supports LAKE + OSCORE combined requests as defined in RFC 9668, where those are denoted as EDHOC + OSCORE combined requests. If this resource is not instantiated, its default value is True.]]></Description>
             </Item>
         </Resources>
         <Description2><![CDATA[Normative references:
 - RFC 9528: G. Selander, J. Preuß Mattsson, F. Palombini, "Ephemeral Diffie-Hellman Over COSE (EDHOC)", https://www.rfc-editor.org/rfc/rfc9528.html
-- RFC 9668: F. Palombini, M. Tiloca, R. Höglund, S. Hristozov, G. Selander, "Using Ephemeral Diffie-Hellman Over COSE (EDHOC) with the Constrained Application Protocol (CoAP) and Object Security for Constrained RESTful Environments (OSCORE)", https://www.rfc-editor.org/rfc/rfc9668.html]]></Description2>
+- RFC 9668: F. Palombini, M. Tiloca, R. Höglund, S. Hristozov, G. Selander, "Using Ephemeral Diffie-Hellman Over COSE (EDHOC) with the Constrained Application Protocol (CoAP) and Object Security for Constrained RESTful Environments (OSCORE)", https://www.rfc-editor.org/rfc/rfc9668.html
+- draft-ietf-lake-edhoc-psk: E. Lopez-Perez, G. Selander, J. Preuß Mattsson, R. Marin-Lopez, F. Lopez-Gomez, "LAKE Authenticated with Pre-Shared Keys (PSKs)", https://datatracker.ietf.org/doc/draft-ietf-lake-edhoc-psk/
+]]></Description2>
     </Object>
 </LWM2M>
